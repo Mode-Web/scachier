@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cahier d'activités numérique – Art de table</title>
+
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #e0ebf3;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #2f4d6a;
+      color: #fff;
+      width: 240px;
+      padding: 30px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      padding: 12px 25px;
+      width: 100%;
+      text-align: left;
+      transition:  0.3s;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #1f3650;
+    }
+
+    /* Main content */
+    .main {
+      background-color: #fff;
+      flex: 1;
+      padding: 40px;
+      border-radius: 10px 0 0 10px;
+      overflow-y: auto;
+    }
+
+    .section {display: none; animation: fade 0.5s ease;}
+    .section.active {display: block;}
+    @keyframes fade {from {opacity: 0;} to {opacity: 1;}}
+
+    h1 {color: #222; margin-bottom: 20px;}
+    p {color: #555; line-height: 1.6;}
+
+    .card {
+      background-color: #f9fafc;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .card:hover {transform: translateY(-5px);}
+    .card img {width: 100%; border-radius: 6px;}
+    .card h3 {margin: 10px 0;}
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: start;
+      gap: 15px;
+    }
+
+    .btn {
+      background-color: #2f4d6a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition:  0.3s;
+    }
+    .btn:hover {background-color: #1f3650;}
+
+    iframe {border-radius: 10px;}
+
+    .progress-bar {
+      background: #f0f0f0;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+      margin: 20px 0;
+      width: 100%;
+      max-width: 400px;
+    }
+    .progress-fill {
+      background: #2f4d6a;
+      height: 100%;
+      width: 65%; /* نسبة التقدم */
+    }
+
+    @media (max-width: 900px) {
+      body {flex-direction: column;}
+      .sidebar {flex-direction: row; width: 100%; overflow-x: auto; justify-content: center;}
+      .sidebar a {padding: 10px 15px; text-align: center; font-size: 14px;}
+      .main {border-radius: 0; padding: 20px;}
+      .grid {justify-content: center;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a class="active" onclick="showSection('home')">Accueil</a>
+    <a onclick="showSection('activities')">Activités Pratiques</a>
+    <a onclick="showSection('videos')">Vidéos</a>
+    <a onclick="showSection('quiz')">Quiz</a>
+    <a onclick="showSection('fiches')">Fiches Techniques</a>
+    <a onclick="showSection('progress')">Progression</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Home -->
+    <div id="home" class="section active">
+      <h1>Bienvenue dans le Cahier d'activités – Art de table</h1>
+      <p>Apprenez les bases de l’art de la table à travers des exercices interactifs, des vidéos explicatives et des quiz.</p>
+      <button class="btn" onclick="showSection('activities')">Commencer maintenant</button>
+    </div>
+
+    <!-- Activités -->
+    <div id="activities" class="section">
+      <h1>Activités Pratiques</h1>
+      <div class="grid">
+        <div class="card">
+          <img src="https://cdn-icons-png.flaticon.com/512/763/763744.png" alt="">
+          <h3>Mise de Table</h3>
+          <p>Apprenez à disposer les assiettes, verres et couverts selon les règles d’art.</p>
+          <button class="btn">Commencer</button>
+        </div>
+        <div class="card">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="">
+          <h3>Service du Vin</h3>
+          <p>Découvrez comment servir le vin correctement selon les normes professionnelles.</p>
+          <button class="btn">Découvrir</button>
+        </div>
+        <div class="card">
+          <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="">
+          <h3>Accueil du Client</h3>
+          <p>Apprenez à accueillir un client avec élégance et courtoisie.</p>
+          <button class="btn">Essayer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vidéos -->
+    <div id="videos" class="section">
+      <h1>Vidéos de Démonstration</h1>
+      <p>Regardez nos vidéos pour visualiser les gestes et techniques de service.</p>
+      <iframe width="350" height="750" src="WhatsApp Video 2025-10-07 at 20.19.55.mp4" allowfullscreen></iframe>
+    </div>
+
+    <!-- Quiz -->
+    <div id="quiz" class="section">
+      <h1>Quiz – Testez vos connaissances</h1>
+      <p>Question : Quelle est la position correcte du verre à vin ?</p>
+      <button class="btn" onclick="alert('Correct ✅')">À droite de l’assiette</button>
+      <button class="btn" onclick="alert('Faux ❌')">À gauche de l’assiette</button>
+    </div>
+
+    <!-- Fiches -->
+    <div id="fiches" class="section">
+      <h1>Fiches Techniques</h1>
+       <video src="WhatsApp Video 2025-10-07 at 20.19.55.mp4"></video>
+
+      <div class="card">
+       
+        <h3>Les types de couverts</h3>
+        <p>Découvrez les différents types de couverts utilisés dans le service à table.</p>
+      </div>
+      <div class="card">
+        <h3>Les types de verres</h3>
+        <p>Verres à vin rouge, à vin blanc, à eau — apprenez à les reconnaître et les placer.</p>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div id="progress" class="section">
+      <h1>Suivi de Progression</h1>
+      <p>Vous avez complété 65% du programme 🎯</p>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <ul>
+        <li>✅ Mise de Table — Terminé</li>
+        <li>✅ Service du Vin — Terminé</li>
+        <li>🕒 Quiz en cours</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    // JS: navigation interactive
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
